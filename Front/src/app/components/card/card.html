@@ -1,0 +1,21 @@
+<div class="card h-100 shadow-sm">
+  <img [src]="imageUrl()" class="card-img-top product-image" [alt]="product().title" />
+  <div class="card-body d-flex flex-column">
+    @if (categoryName()) {
+      <span class="badge text-bg-secondary align-self-start mb-2">{{ categoryName() }}</span>
+    }
+    <h5 class="card-title">{{ product().title }}</h5>
+    <p class="card-text text-muted small flex-grow-1">{{ product().description }}</p>
+    <div class="d-flex justify-content-between align-items-center">
+      <span class="fw-bold price">{{ product().price }} EGP</span>
+      <span class="text-warning small rating">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.5 5.8 21.1l1.4-7L2 9.3l7-.8z"/></svg>
+        <span>{{ product().rating ?? 0 }} ({{ product().ratingCount ?? 0 }})</span>
+      </span>
+    </div>
+    <a class="btn btn-outline-primary btn-sm mt-3" [routerLink]="['/products', product()._id]">
+      Show details
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+    </a>
+  </div>
+</div>

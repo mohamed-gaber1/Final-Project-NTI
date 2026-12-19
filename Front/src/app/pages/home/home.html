@@ -1,0 +1,203 @@
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+
+      <div class="col-lg-6">
+        <span class="hero-label">The beauty experience</span>
+
+        <h1>
+          Discover your
+          <span>natural beauty.</span>
+        </h1>
+
+        <p class="hero-description">
+          Explore a curated collection of beauty essentials
+          designed to make every day feel special.
+        </p>
+
+        <div class="hero-actions">
+          <a routerLink="/products" class="main-btn">
+            Shop collection
+            <svg class="icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </a>
+
+          <a routerLink="/about" class="text-link">Discover more</a>
+        </div>
+
+        <div class="hero-features">
+          <div>
+            <strong>Premium</strong>
+            <span>Quality products</span>
+          </div>
+
+          <div>
+            <strong>Carefully</strong>
+            <span>Selected collection</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="hero-visual">
+          <div class="hero-circle"></div>
+
+          <div class="hero-image">
+            <div class="image-content">
+              <span class="brand-name" lang="ar">سوق</span>
+              <h2>Feel good.<br />Look beautiful.</h2>
+              <p>Your beauty, your rules.</p>
+            </div>
+          </div>
+
+          <div class="floating-card">
+            <span class="floating-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>
+            </span>
+            <div>
+              <strong>Beauty begins here</strong>
+              <small>Explore your favorites</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Categories Section -->
+<section class="categories-section">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label">Explore our world</span>
+      <h2>Find your <span>favorites</span></h2>
+      <p>Everything you need, carefully selected for you.</p>
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <a routerLink="/products" [queryParams]="{category: 'Sportes'}"
+          class="category-card category-one">
+          <span class="category-arrow"><svg class="icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+          <div>
+            <h3>Sports</h3>
+            <span>Explore collection</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-4">
+        <a routerLink="/products" [queryParams]="{category: 'Colses'}"
+          class="category-card category-two">
+          <span class="category-arrow"><svg class="icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+          <div>
+            <h3>Clothes</h3>
+            <span>Explore collection</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-4">
+        <a routerLink="/products" [queryParams]="{category: 'Electronics'}"
+          class="category-card category-three">
+          <span class="category-arrow"><svg class="icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+          <div>
+            <h3>Electronics</h3>
+            <span>Explore collection</span>
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section class="featured-section">
+  <div class="container">
+
+    <div class="featured-header">
+      <div class="section-heading text-start">
+        <span class="section-label">Our selection</span>
+        <h2>Featured <span>products</span></h2>
+        <p>A little something special for you.</p>
+      </div>
+
+      <a routerLink="/products" class="view-all">
+        View all products
+        <svg class="icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+      </a>
+    </div>
+
+    @if (loading()) {
+      <div class="loading-message" role="status">
+        <span class="spinner"></span>
+        Discovering our collection...
+      </div>
+    } @else if (products().length > 0) {
+
+      <div class="row g-4">
+        @for (product of products(); track product._id) {
+          <div class="col-6 col-lg-3">
+            <a [routerLink]="['/products', product._id]" class="product-card">
+
+              <div class="product-image">
+                @if (product.images?.length) {
+                  <img
+                    [src]="product.images[0].url"
+                    [alt]="product.title"
+                  />
+                } @else {
+                  <div class="image-placeholder">
+                    <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>
+                    <small>Image coming soon</small>
+                  </div>
+                }
+
+                <span class="product-tag">Featured</span>
+              </div>
+
+              <div class="product-info">
+                <span class="product-category">{{ product.category }}</span>
+                <h3>{{ product.title }}</h3>
+                <strong>{{ product.price }} EGP</strong>
+              </div>
+
+            </a>
+          </div>
+        }
+      </div>
+
+    } @else {
+      <div class="empty-products">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>
+        <h3>Something beautiful is coming</h3>
+        <p>Our collection is waiting for you.</p>
+        <a routerLink="/products" class="main-btn">
+          Explore products
+          <svg class="icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+        </a>
+      </div>
+    }
+
+  </div>
+</section>
+
+<!-- Bottom Banner -->
+<section class="beauty-banner">
+  <div class="container">
+    <div class="banner-inner">
+      <div class="banner-text">
+        <span>Your beauty, your way at <bdi lang="ar">سوق</bdi></span>
+        <h2>Because you deserve <em>something special.</em></h2>
+      </div>
+      <a routerLink="/products" class="banner-btn">
+        Explore the collection
+        <svg class="icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+      </a>
+    </div>
+  </div>
+</section>

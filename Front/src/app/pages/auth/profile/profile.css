@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:host {
+  --navy-900: #0b1220; --navy-800: #0f172a; --navy-700: #1e293b; --navy-600: #334155;
+  --slate-500: #64748b; --slate-300: #cbd5e1; --slate-200: #e2e8f0; --slate-100: #f1f5f9;
+  --orange-700: #c2410c; --orange-600: #ea580c; --orange-500: #f97316; --orange-400: #fb923c;
+  --orange-soft: rgba(249,115,22,.12);
+  display: block; max-width: 760px; margin: 0 auto; padding: 1rem 0 3rem;
+  font-family: 'Plus Jakarta Sans', sans-serif; color: var(--navy-800); -webkit-font-smoothing: antialiased;
+}
+h1, h2 { font-family: 'Fraunces', serif; font-weight: 700; letter-spacing: -.02em; margin: 0; }
+h2 { font-size: 1.5rem; }
+p { margin: 0; }
+
+.banner { display: flex; align-items: center; gap: 1.5rem; padding: 2rem; color: #fff; border-radius: 28px; background: radial-gradient(circle at 90% 0, rgba(249,115,22,.4), transparent 55%), var(--navy-800); }
+.avatar { flex: none; display: grid; place-items: center; width: 128px; height: 148px; overflow: hidden; color: var(--orange-400); background: var(--navy-700); border: 3px solid var(--orange-500); border-radius: 999px 999px 28px 28px; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.who { min-width: 0; overflow-wrap: anywhere; }
+.who h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+.who p { color: var(--slate-300); }
+.role { display: inline-block; margin-top: .75rem; padding: .25rem .9rem; border-radius: 999px; background: var(--orange-500); color: var(--navy-900); font-size: .85rem; font-weight: 700; text-transform: capitalize; }
+
+.panel { display: grid; gap: 1.25rem; margin-top: 1.25rem; padding: 2rem; background: #fff; border: 1px solid var(--slate-200); border-radius: 28px; box-shadow: 0 2px 8px rgba(15,23,42,.05); }
+.upload { justify-self: start; display: inline-flex; align-items: center; gap: .5rem; padding: .6rem 1.1rem; border: 1px dashed var(--slate-300); border-radius: 999px; font-weight: 600; color: var(--orange-700); cursor: pointer; }
+.upload:hover { background: var(--orange-soft); border-color: var(--orange-500); }
+.upload:focus-within, button:focus-visible { outline: 3px solid var(--orange-400); outline-offset: 2px; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-label { font-weight: 600; font-size: .9rem; }
+.form-control { border: 1px solid var(--slate-300); border-radius: 12px; padding: .75rem 1rem; }
+.form-control:hover { border-color: var(--slate-500); }
+.form-control:focus { border-color: var(--orange-500); box-shadow: 0 0 0 4px var(--orange-soft); }
+.field-error { margin-top: .35rem; font-size: .85rem; color: #991b1b; }
+
+.alert { margin: 0; border-radius: 12px; }
+.alert-danger { color: #991b1b; background: #fef2f2; border-color: #fecaca; border-left: 4px solid #dc2626; }
+.success { color: var(--orange-700); background: var(--orange-soft); }
+.retry { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+
+.actions { display: flex; justify-content: flex-end; gap: .75rem; }
+button { border-radius: 999px; font-weight: 700; padding: .75rem 1.5rem; }
+.btn-save { background: var(--orange-500); color: var(--navy-900); border: 0; }
+.btn-save:hover:not(:disabled) { background: var(--orange-400); }
+.btn-cancel { background: #fff; color: var(--navy-700); border: 1px solid var(--slate-300); }
+.btn-cancel:hover:not(:disabled) { border-color: var(--orange-500); }
+button:disabled { opacity: .4; cursor: not-allowed; }
+
+.skeleton { height: 420px; border-radius: 28px; background: linear-gradient(90deg, #fff 25%, var(--slate-200) 50%, #fff 75%); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+@media (max-width: 575.98px) {
+  .banner { flex-direction: column; text-align: center; }
+  .banner, .panel { padding: 1.5rem 1.25rem; }
+  .fields { grid-template-columns: 1fr; }
+  .actions { flex-direction: column-reverse; }
+}
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }

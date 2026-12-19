@@ -1,0 +1,27 @@
+<div class="container py-5">
+  <div class="text-center mb-5">
+    <h2>Explore Categories</h2>
+    <p class="text-muted">Choose your favorite category</p>
+  </div>
+
+  <div class="row g-4">
+    @for (category of categories; track category.value) {
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body text-center p-4">
+            <h3>{{ category.name }}</h3>
+            <p class="text-muted">{{ category.description }}</p>
+
+            <a
+              class="btn btn-primary"
+              routerLink="/products"
+              [queryParams]="{ category: category.value }"
+            >
+              Browse Products
+            </a>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

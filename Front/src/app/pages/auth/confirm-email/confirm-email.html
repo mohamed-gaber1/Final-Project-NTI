@@ -1,0 +1,50 @@
+<section class="auth">
+  <div class="auth-shell">
+    <aside class="auth-aside">
+      <span class="auth-aside__icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/><path d="m16 19 2 2 4-4"/></svg></span>
+      <h1 class="auth-aside__title">Check your inbox</h1>
+      <p class="auth-aside__text">Enter the code we sent to your email to activate your account.</p>
+    </aside>
+
+    <div class="auth-card">
+      <h2 class="auth-card__title">Confirm email</h2>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label class="form-label" for="email">Email</label>
+          <input id="email" type="email" class="form-control" formControlName="email" autocomplete="email" placeholder="Enter your email" />
+          @if (form.controls.email.touched && form.controls.email.invalid) {
+            <div class="form-text field-error">A valid email is required.</div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="otp">OTP</label>
+          <input id="otp" type="text" class="form-control otp-input" formControlName="otp" autocomplete="one-time-code" placeholder="Enter the code sent to your email" />
+          @if (form.controls.otp.touched && form.controls.otp.invalid) {
+            <div class="form-text field-error">The code is required.</div>
+          }
+        </div>
+
+        @if (error()) {
+          <div class="alert alert-danger" role="alert">
+            <span>{{ error() }}</span>
+            <button class="alert-retry" type="submit" [disabled]="loading()">Try again</button>
+          </div>
+        }
+
+        <button class="btn btn-primary" type="submit" [disabled]="loading()">
+          @if (loading()) {
+            <span class="spinner" aria-hidden="true"></span>
+          }
+          {{ loading() ? 'Confirming...' : 'Confirm Email' }}
+          <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+
+        <div class="text-center mt-3 auth-links">
+          <a routerLink="/auth/login">Go to login</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+:host {
+  --navy-900: #0b1220; --navy-800: #0f172a; --navy-700: #1e293b; --navy-600: #334155;
+  --slate-500: #64748b; --slate-300: #cbd5e1; --slate-200: #e2e8f0; --slate-100: #f1f5f9;
+  --orange-700: #c2410c; --orange-600: #ea580c; --orange-500: #f97316; --orange-400: #fb923c;
+  --orange-soft: rgba(249,115,22,.12);
+  display: block; font-family: 'Plus Jakarta Sans', sans-serif; color: var(--navy-800); -webkit-font-smoothing: antialiased;
+}
+h2 { font-family: 'Fraunces', serif; font-weight: 700; letter-spacing: -.02em; }
+.card { border: 1px solid var(--slate-200); border-radius: 16px; box-shadow: 0 1px 2px rgba(15,23,42,.06), 0 2px 8px rgba(15,23,42,.05) !important; }
+.form-label { font-weight: 600; font-size: .9rem; }
+.form-control, .form-select { border: 1px solid var(--slate-300); border-radius: 12px; }
+.form-control:focus, .form-select:focus { border-color: var(--orange-500); box-shadow: 0 0 0 4px var(--orange-soft); }
+.btn { border-radius: 999px; font-weight: 700; }
+.btn:focus-visible { outline: 3px solid var(--orange-400); outline-offset: 2px; }
+.btn-primary { background: var(--orange-500); border: 0; color: var(--navy-900); padding: .65rem 1.4rem; }
+.btn-primary:hover, .btn-primary:active { background: var(--orange-400) !important; color: var(--navy-900) !important; }
+.btn:disabled { opacity: .4; cursor: not-allowed; pointer-events: auto; }
+.btn-outline-primary, .btn-outline-secondary { border-color: var(--slate-300); color: var(--navy-700); }
+.btn-outline-primary:hover, .btn-outline-secondary:hover { background: var(--slate-100); border-color: var(--orange-500); color: var(--navy-800); }
+.btn-outline-danger { border-color: #fecaca; color: #991b1b; }
+.btn-outline-danger:hover { background: #991b1b; border-color: #991b1b; color: #fff; }
+.alert { border-radius: 12px; }
+.alert-danger { color: #991b1b; background: #fef2f2; border-color: #fecaca; border-left: 4px solid #dc2626; }
+.table-responsive { background: #fff; border: 1px solid var(--slate-200); border-radius: 16px; }
+.table { margin: 0; --bs-table-striped-bg: var(--slate-100); }
+.table > :not(caption) > * > * { padding: .85rem 1rem; }
+thead th { background: var(--navy-800); color: #fff; }

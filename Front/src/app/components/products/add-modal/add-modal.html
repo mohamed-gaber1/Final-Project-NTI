@@ -1,0 +1,32 @@
+
+<div class="modal-header">
+  <h4 class="modal-title">Add product</h4>
+  <button
+    type="button"
+    class="btn-close"
+    aria-label="Close"
+    (click)="activeModal.dismiss('Cross click')">
+  </button>
+</div>
+
+<div class="modal-body">
+  <app-product-form
+    (submittedProduct)="addProduct($event)">
+  </app-product-form>
+</div>
+
+<div class="modal-footer">
+  <button
+    type="submit"
+    form="productForm"
+    class="btn btn-primary">
+    Add Product
+  </button>
+
+  <button
+    type="button"
+    class="btn btn-outline-secondary"
+    (click)="activeModal.close('Close click')">
+    Close
+  </button>
+</div>

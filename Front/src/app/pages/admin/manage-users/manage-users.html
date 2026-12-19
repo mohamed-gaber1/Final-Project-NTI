@@ -1,0 +1,55 @@
+<div class="page-head">
+  <div>
+    <h2>Manage users</h2>
+    @if (!loading() && !error()) {
+      <p class="count">{{ filteredUsers().length }} of {{ users().length }} users</p>
+    }
+  </div>
+  <input
+    type="search"
+    class="form-control search"
+    placeholder="Search by name or email"
+    aria-label="Search users"
+    [value]="search()"
+    (input)="search.set($any($event.target).value)"
+  />
+</div>
+
+@if (loading()) {
+  <div class="list" aria-busy="true" aria-label="Loading users">
+    @for (item of [1, 2, 3, 4]; track item) {
+      <div class="user-row skeleton"></div>
+    }
+  </div>
+} @else if (error()) {
+  <div class="alert alert-danger d-flex justify-content-between align-items-center gap-3" role="alert">
+    <span>{{ error() }}</span>
+    <button type="button" class="btn btn-sm btn-primary" (click)="load()">Try again</button>
+  </div>
+} @else {
+  <div class="list">
+    @for (user of filteredUsers(); track user._id ?? user.id ?? $index) {
+      <div class="user-row">
+        <span class="avatar" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg>
+        </span>
+        <div class="info">
+          <p class="name">{{ user.name || 'No name' }}</p>
+          <p class="meta">{{ user.email }}</p>
+        </div>
+        <p class="meta phone">{{ user.phone }}</p>
+        <span class="role" [class.admin]="user.role === 'admin'">{{ user.role || 'user' }}</span>
+      </div>
+    } @empty {
+      <div class="empty">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.500a4 4 0 0 1 0 7M18 15a7 7 0 0 1 4 6"/></svg>
+        <h3>No users found</h3>
+        @if (search()) {
+          <button type="button" class="btn btn-primary" (click)="search.set('')">Clear search</button>
+        } @else {
+          <button type="button" class="btn btn-primary" (click)="load()">Reload</button>
+        }
+      </div>
+    }
+  </div>
+}

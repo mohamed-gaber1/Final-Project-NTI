@@ -1,0 +1,20 @@
+.card {
+  border: none;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px #00000015 !important;
+}
+
+.card h3 {
+  color: #713c4e;
+  margin-bottom: 15px;
+}
+
+.card .btn {
+  background-color: #713c4e;
+  border-color: #713c4e;
+}
