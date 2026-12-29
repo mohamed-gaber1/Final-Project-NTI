@@ -1,2 +1,69 @@
-/* You can add global styles to this file, and also import other style files */
-body { overflow-x: clip; }
+/* Global styles — imported after Bootstrap so these win.
+   Tokens first: every custom property in the app resolves from :root. */
+@import './styles/tokens.css';
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: clip;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-body);
+  color: var(--color-ink);
+  background: var(--color-surface);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-light);
+  line-height: 1.15;
+  margin: 0 0 var(--space-4);
+}
+
+/* No colour on purpose: several screens put headings on a dark panel and
+   inherit `color: #fff` from the section. Setting a colour here would win
+   over that inheritance and make the text disappear. */
+
+h1 {
+  font-size: var(--text-display);
+  line-height: var(--leading-display);
+}
+
+h2 {
+  font-size: var(--text-h2);
+  line-height: var(--leading-h2);
+}
+
+h3 {
+  font-size: var(--text-h3);
+}
+
+p {
+  margin: 0 0 var(--space-4);
+}
+
+a {
+  color: inherit;
+}
+
+/* The kit's flat, outlined focus ring instead of the browser default. */
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-olive);
+  color: var(--color-ink);
+}

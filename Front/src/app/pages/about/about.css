@@ -1,19 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
 :host {
-  --navy-900: #0b1220;
-  --navy-800: #0f172a;
-  --slate-500: #64748b;
-  --slate-300: #cbd5e1;
-  --slate-200: #e2e8f0;
-  --slate-100: #f1f5f9;
-  --orange-700: #c2410c;
-  --orange-500: #f97316;
-  --orange-400: #fb923c;
-  --orange-soft: rgba(249, 115, 22, 0.12);
+
   display: block;
   padding: 2rem 0 4rem;
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: var(--font-body);
   color: var(--navy-800);
   -webkit-font-smoothing: antialiased;
 }
@@ -51,7 +41,7 @@
 
 h2 {
   margin: 0 0 1rem;
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(2.2rem, 5vw, 3.2rem);
   font-weight: 700;
   letter-spacing: -0.02em;

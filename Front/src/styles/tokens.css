@@ -1,0 +1,128 @@
+/* ==========================================================================
+   Design tokens — Paperpillar e-commerce kit
+   Values from the kit extraction (colour sampled from Figma's render, type
+   measured against a 1440 px frame). Single source of truth for colour, type,
+   spacing, shape and elevation; loaded by src/styles.css before anything else.
+
+   Two layers:
+     1. Semantic tokens (--color-*, --text-*, --space-*, --radius-*) — use these.
+     2. Legacy aliases (--navy-*, --slate-*, --orange-*, --shadow-*) kept so the
+        component stylesheets that have not been restyled yet keep working.
+        They are deleted in the cleanup-and-build phase.
+   ========================================================================== */
+
+:root {
+  /* ---------- Colour ----------
+     The kit is three colours: white, near-black, olive. Grey is the only
+     neutral beyond those; red is an accent for the wishlist badge and errors. */
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-2: #f5f5f5;
+  --color-ink: #121212;
+  --color-ink-hover: #2e2e2e;
+  --color-ink-active: #000000;
+  --color-text-muted: #a1a1a1;
+  --color-muted: #a1a1a1;
+  --color-border: #c4c4c4;
+  --color-line: #c4c4c4;
+  --color-brand: #99a484;
+  --color-olive: #99a484;
+  --color-accent: #f15353;
+  --color-red: #f15353;
+
+  /* Feedback — the kit has no error/success screens; keep AA-contrast reds. */
+  --color-danger: #c43c3c;
+  --color-danger-strong: #991b1b;
+  --color-danger-soft: #fef2f2;
+  --color-danger-line: #fecaca;
+  --color-success: #4b7a51;
+  --color-success-soft: #f1f6f1;
+
+  /* ---------- Type ---------- */
+  --font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-display: clamp(44px, 5.2vw, 72px); /* kit 64-72 desktop, ~44-48 mobile */
+  --leading-display: 1;
+  --weight-display: 300;
+
+  --text-h2: clamp(34px, 3.6vw, 48px);
+  --leading-h2: 1.05;
+  --text-h3: clamp(22px, 2vw, 28px);
+  --leading-h3: 1.1;
+
+  --text-body: 16px;
+  --leading-body: 1.5;
+  --text-caption: 12px;
+  --text-button: 13px;
+  --tracking-button: 0.08em;
+  --tracking-logo: 0.02em;
+  --text-logo: 18px;
+
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  /* ---------- Spacing (4 px base unit, kit steps) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 80px;
+
+  /* ---------- Layout ---------- */
+  --page-max: 1440px;
+  --container-max: 1440px;
+  --gutter: 80px;
+  --section-space: 80px;
+  --card-gap: 24px;
+
+  /* ---------- Shape ---------- */
+  --radius-card: 24px;
+  --radius-card-sm: 16px;
+  --radius-pill: 999px;
+
+  /* ---------- Elevation ----------
+     The kit is flat: no shadows at all, hierarchy comes from colour blocks and
+     photography. The legacy shadow slots render as a 1 px hairline. */
+  --shadow-sm: 0 0 0 1px var(--color-border);
+  --shadow-md: 0 0 0 1px var(--color-border);
+  --shadow-none: none;
+
+  /* ========================================================================
+     Legacy aliases (compatibility only — do not use in new CSS)
+     ======================================================================== */
+  --navy-900: #121212;
+  --navy-800: #121212;
+  --navy-700: #1f1f1f;
+  --navy-600: #2e2e2e;
+
+  --slate-500: #a1a1a1;
+  --slate-300: #c4c4c4;
+  --slate-200: #e4e4e4;
+  --slate-100: #f5f5f5;
+
+  --orange-700: #c43c3c;
+  --orange-600: #e04848;
+  --orange-500: #f15353;
+  --orange-400: #f47a7a;
+  --orange-soft: rgba(241, 83, 83, 0.12);
+
+  --radius-md: 16px;
+  --radius-lg: 24px;
+}
+
+/* Mobile: ~20-24 px side margins, one type step down, tighter radii. */
+@media (max-width: 767.98px) {
+  :root {
+    --gutter: 24px;
+    --section-space: 48px;
+    --card-gap: 16px;
+    --radius-card: 16px;
+  }
+}
