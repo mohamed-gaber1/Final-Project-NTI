@@ -1,6 +1,7 @@
 /* Global styles — imported after Bootstrap so these win.
    Tokens first: every custom property in the app resolves from :root. */
 @import './styles/tokens.css';
+@import './styles/components.css';
 
 html {
   -webkit-text-size-adjust: 100%;

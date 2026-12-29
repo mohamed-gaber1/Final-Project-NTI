@@ -1,14 +1,14 @@
 :host {
   display: block;
-  min-height: 100vh;
 }
 
-.main-layout {
-  min-height: 100vh;
+.site {
   display: flex;
   flex-direction: column;
+  min-height: 100vh;
+  background: var(--color-bg);
 }
 
-.main-content {
+.site__main {
   flex: 1;
 }

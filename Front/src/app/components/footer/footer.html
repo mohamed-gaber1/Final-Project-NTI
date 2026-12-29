@@ -1,3 +1,30 @@
-<footer class="text-center py-3 bg-body-tertiary mt-5">
-  <p class="mb-0">All Rights Reserved © <span class="brand">سوق</span> {{ year }}</p>
+<footer class="footer">
+  <div class="shell footer__inner">
+    <div class="footer__brand">
+      <a class="footer__logo" routerLink="/home" aria-label="سوق home">سوق</a>
+      <p class="footer__tagline">Beauty and home essentials, carefully selected.</p>
+    </div>
+
+    <nav class="footer__cols" aria-label="Footer">
+      <div class="footer__col">
+        <h4>Shop</h4>
+        <a routerLink="/products">All products</a>
+        <a routerLink="/categories">Categories</a>
+      </div>
+      <div class="footer__col">
+        <h4>Account</h4>
+        <a routerLink="/me">Profile</a>
+        <a routerLink="/auth/login">Login</a>
+      </div>
+      <div class="footer__col">
+        <h4>Company</h4>
+        <a routerLink="/about">About us</a>
+        <a routerLink="/products">Track order</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="shell footer__bottom">
+    <p>All Rights Reserved © <span class="footer__mark">سوق</span> {{ year }}</p>
+  </div>
 </footer>

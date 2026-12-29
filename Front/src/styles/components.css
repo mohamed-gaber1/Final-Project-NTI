@@ -1,0 +1,327 @@
+/* ==========================================================================
+   Kit atoms — the shared component layer.
+   Imported by src/styles.css after tokens.css and after Bootstrap, so these
+   win over Bootstrap's defaults where class names overlap. Page and component
+   stylesheets should build on these instead of redefining them.
+   Naming: .btn-kit / .card-kit / .field / .chip / .alert-kit, so nothing
+   collides with the Bootstrap grid and utilities the templates still use.
+   ========================================================================== */
+
+/* ---------- Layout ---------- */
+.shell {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-space);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: var(--space-3);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-button);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.lead {
+  max-width: 42ch;
+  color: var(--color-text-muted);
+  font-size: var(--text-body);
+}
+
+.divider {
+  height: 1px;
+  background: var(--color-border);
+  border: 0;
+  margin: 0;
+}
+
+/* ---------- Buttons ---------- */
+.btn-kit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 16px 32px;
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: var(--text-button);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-button);
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.btn-kit:hover {
+  background: var(--color-ink-hover);
+  border-color: var(--color-ink-hover);
+  color: #ffffff;
+}
+
+.btn-kit:disabled,
+.btn-kit[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-kit--ghost {
+  background: transparent;
+  border-color: var(--color-border);
+  color: var(--color-ink);
+}
+
+.btn-kit--ghost:hover {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: #ffffff;
+}
+
+.btn-kit--sm {
+  padding: 10px 20px;
+  font-size: 12px;
+}
+
+.btn-kit--block {
+  width: 100%;
+}
+
+.btn-kit--danger {
+  background: transparent;
+  border-color: var(--color-border);
+  color: var(--color-danger);
+}
+
+.btn-kit--danger:hover {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: #ffffff;
+}
+
+/* Circular icon button (kit's small icon actions) */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.icon-btn:hover {
+  background: var(--color-surface-2);
+}
+
+/* ---------- Chips (kit filter chips) ---------- */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 10px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: inherit;
+  font-size: var(--text-button);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-button);
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.chip:hover {
+  border-color: var(--color-ink);
+}
+
+.chip.is-active,
+.chip[aria-pressed='true'] {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: #ffffff;
+}
+
+/* ---------- Cards ---------- */
+.card-kit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid transparent;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.card-kit--outline {
+  border-color: var(--color-border);
+}
+
+.card-kit--surface {
+  background: var(--color-surface-2);
+}
+
+/* ---------- Form controls ---------- */
+.field-label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-button);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.field {
+  width: 100%;
+  padding: 14px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: inherit;
+  font-size: var(--text-body);
+  line-height: 1.4;
+  transition: border-color 0.18s ease;
+}
+
+.field::placeholder {
+  color: var(--color-text-muted);
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--color-ink);
+}
+
+.field.is-invalid {
+  border-color: var(--color-danger);
+}
+
+textarea.field {
+  border-radius: var(--radius-card-sm);
+  resize: vertical;
+}
+
+select.field {
+  appearance: none;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23121212' stroke-width='1.5'%3E%3Cpath d='M1 1.5 6 6.5l5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 20px center;
+}
+
+.field-error {
+  margin-top: var(--space-2);
+  font-size: var(--text-caption);
+  color: var(--color-danger);
+}
+
+.field-hint {
+  margin-top: var(--space-2);
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Alerts ---------- */
+.alert-kit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 14px;
+}
+
+.alert-kit--danger {
+  border-color: var(--color-danger-line);
+  background: var(--color-danger-soft);
+  color: var(--color-danger-strong);
+}
+
+.alert-kit--success {
+  border-color: var(--color-brand);
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+/* ---------- Badges ---------- */
+.badge-kit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-2);
+  color: var(--color-ink);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.04em;
+}
+
+.badge-kit--brand {
+  background: var(--color-brand);
+  color: var(--color-ink);
+}
+
+/* ---------- Skeletons ---------- */
+.skeleton-block {
+  background: var(--color-surface-2);
+  border-radius: var(--radius-card-sm);
+  animation: kit-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes kit-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-block {
+    animation: none;
+  }
+}

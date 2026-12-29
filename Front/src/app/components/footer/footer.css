@@ -1,13 +1,91 @@
-
 :host {
-
   display: block;
-  font-family: var(--font-body);
-  color: var(--navy-800);
-  -webkit-font-smoothing: antialiased;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg);
 }
-a:focus-visible, button:focus-visible { outline: 3px solid var(--orange-400); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
-footer { background: var(--navy-900) !important; color: var(--slate-300); padding-block: 2rem !important; border-top: 3px solid var(--orange-500); font-size: .9rem; }
-.brand { color: var(--orange-400); font-weight: 700; }
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding-block: var(--space-7) var(--space-6);
+}
+
+.footer__brand {
+  max-width: 34ch;
+}
+
+.footer__logo {
+  display: inline-block;
+  margin-bottom: var(--space-3);
+  font-size: var(--text-logo);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-logo);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.footer__tagline {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.footer__cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-7);
+}
+
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 140px;
+}
+
+.footer__col h4 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-button);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.footer__col a {
+  font-size: 14px;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.footer__col a:hover {
+  color: var(--color-text-muted);
+}
+
+.footer__bottom {
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.footer__bottom p {
+  margin: 0;
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+}
+
+.footer__mark {
+  color: var(--color-ink);
+  font-weight: var(--weight-medium);
+}
+
+@media (max-width: 767.98px) {
+  .footer__inner {
+    flex-direction: column;
+  }
+
+  .footer__cols {
+    gap: var(--space-6);
+  }
+}

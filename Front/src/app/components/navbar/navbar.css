@@ -1,30 +1,257 @@
-
 :host {
-
   display: block;
-  font-family: var(--font-body);
-  color: var(--navy-800);
-  -webkit-font-smoothing: antialiased;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
 }
-a:focus-visible, button:focus-visible { outline: 3px solid var(--orange-400); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
-:host { position: sticky; top: 0; z-index: 1030; }
-.navbar { background: var(--navy-800) !important; padding-block: .75rem; }
-.navbar-brand { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--orange-400) !important; }
-.navbar-nav { margin-inline-start: auto; align-items: center; gap: .25rem; }
-.nav-link { padding: .5rem .9rem !important; border-radius: 999px; color: var(--slate-300) !important; font-weight: 500; }
-.nav-link:hover { color: #fff !important; background: var(--navy-700); }
-.nav-link.active { color: var(--orange-400) !important; background: var(--orange-soft); }
-.navbar-toggler { border-color: var(--navy-600); }
-.navbar-toggler-icon { filter: invert(1); }
-.btn { border-radius: 999px; padding: .55rem 1.3rem; font-weight: 700; }
-.btn-primary { background: var(--orange-500); border: 0; color: var(--navy-900); }
-.btn-primary:hover { background: var(--orange-400); color: var(--navy-900); }
-.btn-primary:active { background: var(--orange-600) !important; color: var(--navy-900) !important; }
-.btn-danger { background: transparent; border: 1px solid var(--navy-600); color: #fff; }
-.btn-danger:hover, .btn-danger:active { background: #991b1b !important; border-color: #991b1b !important; }
+/* ---------- Utility bar (kit: 12 px muted labels) ---------- */
+.utility {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.utility__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 40px;
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+}
+
+.utility__group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.utility__group a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.utility__group a:hover {
+  color: var(--color-ink);
+}
+
+.utility__dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--color-border);
+}
+
+/* ---------- Header ---------- */
+.header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  min-height: 84px;
+}
+
+.brand {
+  flex: none;
+  font-size: var(--text-logo);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-logo);
+  color: var(--color-ink);
+  text-decoration: none;
+  line-height: 1;
+}
+
+/* Pill search field, as in the kit header */
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1 1 320px;
+  max-width: 420px;
+  padding: 0 8px 0 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  transition: border-color 0.18s ease;
+}
+
+.search:focus-within {
+  border-color: var(--color-ink);
+}
+
+.search__icon {
+  flex: none;
+  color: var(--color-text-muted);
+}
+
+.search__input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--color-ink);
+}
+
+.search__input:focus {
+  outline: none;
+}
+
+.search__input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.search__go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.search__go:hover {
+  background: var(--color-ink-hover);
+}
+
+.header__burger {
+  display: none;
+  margin-left: auto;
+}
+
+/* ---------- Main nav row ---------- */
+.site-nav {
+  border-top: 1px solid var(--color-border);
+}
+
+.site-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  min-height: 56px;
+}
+
+.site-nav__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.site-nav__links a {
+  position: relative;
+  padding-block: var(--space-2);
+  font-size: 14px;
+  font-weight: var(--weight-regular);
+  color: var(--color-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-nav__links a:hover {
+  color: var(--color-text-muted);
+}
+
+.site-nav__links a.is-active {
+  font-weight: var(--weight-medium);
+}
+
+.site-nav__links a.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--color-ink);
+}
+
+.site-nav__account {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.account-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 14px;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.account-link:hover {
+  color: var(--color-text-muted);
+}
+
+/* Bootstrap hides .collapse until it is toggled; on desktop the nav row is
+   always open, so the hamburger and the collapse behaviour only apply below
+   992 px. */
+@media (min-width: 992px) {
+  .site-nav.collapse {
+    display: block;
+    height: auto;
+  }
+}
+
+/* ---------- Mobile ---------- */
 @media (max-width: 991.98px) {
-  .navbar-nav { align-items: stretch; padding-top: .75rem; }
-  .btn { margin: .5rem 0 0 !important; }
+  .utility {
+    display: none;
+  }
+
+  .header__inner {
+    min-height: 64px;
+    gap: var(--space-3);
+  }
+
+  .search {
+    flex: 1 1 auto;
+    max-width: none;
+    order: 3;
+    width: 100%;
+  }
+
+  .header__inner {
+    flex-wrap: wrap;
+    padding-block: var(--space-3);
+  }
+
+  .header__burger {
+    display: inline-flex;
+  }
+
+  .site-nav__inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+    padding-block: var(--space-4);
+  }
+
+  .site-nav__links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .site-nav__links a {
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .site-nav__links a.is-active::after {
+    display: none;
+  }
+
+  .site-nav__account {
+    justify-content: space-between;
+  }
 }

@@ -1,4 +1,29 @@
-main {
+:host {
+  display: block;
+}
+
+.admin-shell {
+  display: flex;
   min-height: 100vh;
-  background-color: #f8f9fa;
+  background: var(--color-bg);
+}
+
+.admin-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-main__inner {
+  padding-block: var(--space-7);
+}
+
+@media (max-width: 991.98px) {
+  .admin-shell {
+    flex-direction: column;
+  }
+
+  .admin-main__inner {
+    padding-inline: 24px;
+    padding-block: var(--space-5);
+  }
 }

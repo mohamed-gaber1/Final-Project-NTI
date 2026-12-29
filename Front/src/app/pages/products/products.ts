@@ -30,6 +30,8 @@ export class Products {
   constructor() {
     this.route.queryParamMap.subscribe(params => {
       this.category.set(params.get('category') ?? '');
+      // The header search hands its term over in the query string.
+      this.search.set(params.get('search') ?? '');
       this.loadProducts(1);
     });
   }
