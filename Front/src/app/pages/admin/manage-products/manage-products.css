@@ -1,24 +1,137 @@
 :host {
-
-  display: block; font-family: var(--font-body); color: var(--navy-800); -webkit-font-smoothing: antialiased;
+  display: block;
 }
-h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -.02em; }
-.card { border: 1px solid var(--slate-200); border-radius: 16px; box-shadow: 0 1px 2px rgba(15,23,42,.06), 0 2px 8px rgba(15,23,42,.05) !important; }
-.form-label { font-weight: 600; font-size: .9rem; }
-.form-control, .form-select { border: 1px solid var(--slate-300); border-radius: 12px; }
-.form-control:focus, .form-select:focus { border-color: var(--orange-500); box-shadow: 0 0 0 4px var(--orange-soft); }
-.btn { border-radius: 999px; font-weight: 700; }
-.btn:focus-visible { outline: 3px solid var(--orange-400); outline-offset: 2px; }
-.btn-primary { background: var(--orange-500); border: 0; color: var(--navy-900); padding: .65rem 1.4rem; }
-.btn-primary:hover, .btn-primary:active { background: var(--orange-400) !important; color: var(--navy-900) !important; }
-.btn:disabled { opacity: .4; cursor: not-allowed; pointer-events: auto; }
-.btn-outline-primary, .btn-outline-secondary { border-color: var(--slate-300); color: var(--navy-700); }
-.btn-outline-primary:hover, .btn-outline-secondary:hover { background: var(--slate-100); border-color: var(--orange-500); color: var(--navy-800); }
-.btn-outline-danger { border-color: #fecaca; color: #991b1b; }
-.btn-outline-danger:hover { background: #991b1b; border-color: #991b1b; color: #fff; }
-.alert { border-radius: 12px; }
-.alert-danger { color: #991b1b; background: #fef2f2; border-color: #fecaca; border-left: 4px solid #dc2626; }
-.table-responsive { background: #fff; border: 1px solid var(--slate-200); border-radius: 16px; }
-.table { margin: 0; --bs-table-striped-bg: var(--slate-100); }
-.table > :not(caption) > * > * { padding: .85rem 1rem; }
-thead th { background: var(--navy-800); color: #fff; }
+
+.admin-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-5);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.admin-title {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: var(--weight-light);
+  line-height: 1.1;
+}
+
+.admin-count {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Form panel ---------- */
+.panel {
+  padding: var(--space-6);
+  margin-bottom: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.panel__title {
+  margin: 0 0 var(--space-5);
+  font-size: 20px;
+  font-weight: var(--weight-medium);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+}
+
+.field--file {
+  padding: 10px 16px;
+  font-size: 13px;
+}
+
+.panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+/* ---------- Table ---------- */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 14px;
+}
+
+.table th {
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-button);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-ink);
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table__num {
+  width: 56px;
+  color: var(--color-text-muted);
+}
+
+.table__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.table__empty {
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.table-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.table-skeleton__row {
+  height: 44px;
+  border-radius: var(--radius-pill);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .cell--wide {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,25 +1,26 @@
-<h2 class="mb-4">Dashboard</h2>
+<header class="admin-head">
+  <div>
+    <span class="eyebrow">Overview</span>
+    <h1 class="admin-title">Dashboard</h1>
+  </div>
+  <a class="btn-kit btn-kit--ghost btn-kit--sm" routerLink="/admin/products">Manage products</a>
+</header>
 
 @if (error()) {
-  <div class="alert alert-danger d-flex justify-content-between align-items-center" role="alert">
+  <div class="alert-kit alert-kit--danger" role="alert">
     <span>{{ error() }}</span>
-    <button type="button" class="btn btn-sm btn-primary" (click)="load()">Try again</button>
+    <button type="button" class="btn-kit btn-kit--ghost btn-kit--sm" (click)="load()">Try again</button>
   </div>
 } @else {
-  <div class="row g-3">
-    <div class="col-md-6">
-      <div class="card"><div class="card-body p-4">
-        <p class="text-muted mb-1">Products</p>
-        <p class="stat">{{ loading() ? '...' : totalProducts() }}</p>
-      </div></div>
+  <div class="stats">
+    <div class="stats__card">
+      <p class="stats__label">Products</p>
+      <p class="stats__value">{{ loading() ? '—' : totalProducts() }}</p>
     </div>
-    <div class="col-md-6">
-      <div class="card"><div class="card-body p-4">
-        <p class="text-muted mb-1">Out of stock</p>
-        <p class="stat">{{ loading() ? '...' : outOfStock() }}</p>
-      </div></div>
+
+    <div class="stats__card">
+      <p class="stats__label">Out of stock</p>
+      <p class="stats__value">{{ loading() ? '—' : outOfStock() }}</p>
     </div>
   </div>
 }
-
-<a class="btn btn-primary mt-4" routerLink="/admin/products">Manage products</a>

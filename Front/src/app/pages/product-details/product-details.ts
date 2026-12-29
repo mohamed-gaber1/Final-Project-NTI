@@ -49,8 +49,20 @@ export class ProductDetails {
     return this.product()?.images?.[0]?.url ?? 'https://placehold.co/600x400?text=No+Image';
   }
 
+  // The API stores category slugs (Sportes, Colses); show the readable label.
+  private readonly categoryLabels: Record<string, string> = {
+    Sportes: 'Sports',
+    Colses: 'Clothes',
+    Electronics: 'Electronics',
+  };
+
   categoryName() {
     const category = this.product()?.category;
-    return typeof category === 'object' && category ? category.name : '';
+
+    if (typeof category === 'object' && category) {
+      return category.name ?? '';
+    }
+
+    return category ? (this.categoryLabels[category] ?? category) : '';
   }
 }

@@ -31,7 +31,8 @@ export const routes: Routes = [
       { path: 'products', component: Products },
       { path: 'categories', component: Categories },
       { path: 'me', component: Profile, canActivate: [authGuard] },
-      { path: 'products/:id', component: ProductDetails, canActivate: [authGuard] },
+      // Product pages are public; only the profile and admin areas need a login.
+      { path: 'products/:id', component: ProductDetails },
     ],
   },
   {

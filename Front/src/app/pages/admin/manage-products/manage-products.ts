@@ -157,9 +157,18 @@ export class ManageProducts {
     if (input) input.value = '';
   }
 
+  // The API stores category slugs (Sportes, Colses); show the readable label.
+  private readonly categoryLabels: Record<string, string> = {
+    Sportes: 'Sports',
+    Colses: 'Clothes',
+    Electronics: 'Electronics',
+  };
+
   categoryName(product: IProduct) {
-    return typeof product.category === 'string'
-      ? product.category
-      : product.category?.name ?? '';
+    if (typeof product.category === 'string') {
+      return this.categoryLabels[product.category] ?? product.category;
+    }
+
+    return product.category?.name ?? '';
   }
 }

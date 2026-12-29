@@ -94,27 +94,6 @@
   --shadow-md: 0 0 0 1px var(--color-border);
   --shadow-none: none;
 
-  /* ========================================================================
-     Legacy aliases (compatibility only — do not use in new CSS)
-     ======================================================================== */
-  --navy-900: #121212;
-  --navy-800: #121212;
-  --navy-700: #1f1f1f;
-  --navy-600: #2e2e2e;
-
-  --slate-500: #a1a1a1;
-  --slate-300: #c4c4c4;
-  --slate-200: #e4e4e4;
-  --slate-100: #f5f5f5;
-
-  --orange-700: #c43c3c;
-  --orange-600: #e04848;
-  --orange-500: #f15353;
-  --orange-400: #f47a7a;
-  --orange-soft: rgba(241, 83, 83, 0.12);
-
-  --radius-md: 16px;
-  --radius-lg: 24px;
 }
 
 /* Mobile: ~20-24 px side margins, one type step down, tighter radii. */
