@@ -1,20 +1,100 @@
-.card {
-  border: none;
-  border-radius: 12px;
-  transition: 0.3s;
+:host {
+  display: block;
 }
 
-.card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 10px 25px #00000015 !important;
+.cats {
+  padding-block: var(--space-7) var(--space-8);
 }
 
-.card h3 {
-  color: #713c4e;
-  margin-bottom: 15px;
+.cats__head {
+  max-width: 46ch;
+  margin-bottom: var(--space-7);
 }
 
-.card .btn {
-  background-color: #713c4e;
-  border-color: #713c4e;
+.cats__title {
+  margin-bottom: var(--space-3);
+}
+
+.cats__grid {
+  display: grid;
+  gap: var(--card-gap);
+}
+
+.cats__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  min-height: 280px;
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: border-color 0.18s ease;
+}
+
+.cats__card:hover {
+  border-color: var(--color-ink);
+}
+
+.cats__card--olive {
+  border-color: transparent;
+  background: var(--color-brand);
+  color: #ffffff;
+}
+
+.cats__card--ink {
+  border-color: transparent;
+  background: var(--color-ink);
+  color: #ffffff;
+}
+
+.cats__name {
+  font-size: var(--text-h3);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-h3);
+}
+
+.cats__desc {
+  max-width: 30ch;
+  font-size: 14px;
+  opacity: 0.72;
+}
+
+.cats__arrow {
+  position: absolute;
+  top: var(--space-5);
+  right: var(--space-5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(18, 18, 18, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.cats__card--olive .cats__arrow,
+.cats__card--ink .cats__arrow {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.cats__card:hover .cats__arrow {
+  transform: translate(2px, -2px);
+}
+
+@media (min-width: 768px) {
+  .cats__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cats__arrow {
+    transition: none;
+  }
 }

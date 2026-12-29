@@ -1,37 +1,54 @@
-<div class="details-page">
-  @if (error()) {
-    <div class="alert alert-danger" role="alert">
-      <span>{{ error() }}</span>
-      <button type="button" class="retry-btn" (click)="loadProduct()">Try again</button>
-    </div>
-  } @else if (product(); as item) {
-    <div class="row g-4 g-lg-5 align-items-start">
-      <div class="col-md-6">
-        <img [src]="imageUrl()" class="img-fluid product-image" [alt]="item.title" />
+<section class="detail">
+  <div class="shell">
+    <a class="back" routerLink="/products">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M19 12H5M11 6l-6 6 6 6" />
+      </svg>
+      All products
+    </a>
+
+    @if (error()) {
+      <div class="alert-kit alert-kit--danger" role="alert">
+        <span>{{ error() }}</span>
+        <button type="button" class="btn-kit btn-kit--ghost btn-kit--sm" (click)="loadProduct()">Try again</button>
       </div>
-      <div class="col-md-6">
-        <div class="info-card">
+    } @else if (product(); as item) {
+      <div class="detail__grid">
+        <div class="detail__media">
+          <img class="detail__img" [src]="imageUrl()" [alt]="item.title" />
+        </div>
+
+        <div class="detail__info">
           @if (categoryName()) {
-            <span class="badge text-bg-secondary mb-3">{{ categoryName() }}</span>
+            <span class="badge-kit badge-kit--brand">{{ categoryName() }}</span>
           }
-          <h2>{{ item.title }}</h2>
-          <p class="description">{{ item.description }}</p>
-          <p class="price">{{ item.price }} EGP</p>
-          <div class="meta">
-            <span>Stock: {{ item.stock ?? 0 }}</span>
-            <span>Rating: {{ item.rating ?? 0 }} ({{ item.ratingCount ?? 0 }})</span>
-          </div>
+
+          <h1 class="detail__title">{{ item.title }}</h1>
+          <p class="detail__desc">{{ item.description }}</p>
+
+          <p class="detail__price">{{ item.price }} EGP</p>
+
+          <dl class="detail__meta">
+            <div>
+              <dt>Availability</dt>
+              <dd>{{ item.stock ? item.stock + ' in stock' : 'Sold out' }}</dd>
+            </div>
+            <div>
+              <dt>Rating</dt>
+              <dd>{{ item.rating ?? 0 }} ({{ item.ratingCount ?? 0 }} reviews)</dd>
+            </div>
+          </dl>
         </div>
       </div>
-    </div>
-  } @else {
-    <div class="row g-4" role="status" aria-label="Loading product">
-      <div class="col-md-6"><div class="skeleton skeleton-image"></div></div>
-      <div class="col-md-6">
-        <div class="skeleton skeleton-line w-75"></div>
-        <div class="skeleton skeleton-line w-100"></div>
-        <div class="skeleton skeleton-line w-50"></div>
+    } @else {
+      <div class="detail__grid" role="status" aria-label="Loading product">
+        <div class="skeleton-block detail__media-skeleton"></div>
+        <div class="detail__info">
+          <div class="skeleton-block skeleton-line w-50"></div>
+          <div class="skeleton-block skeleton-line w-100"></div>
+          <div class="skeleton-block skeleton-line w-75"></div>
+        </div>
       </div>
-    </div>
-  }
-</div>
+    }
+  </div>
+</section>
