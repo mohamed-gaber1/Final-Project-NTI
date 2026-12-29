@@ -1,27 +1,114 @@
-
 :host {
-
   display: block;
-  font-family: var(--font-body);
-  color: var(--navy-800);
-  -webkit-font-smoothing: antialiased;
+  height: 100%;
 }
-a:focus-visible, button:focus-visible { outline: 3px solid var(--orange-400); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
-:host { height: 100%; }
-.card { overflow: hidden; border: 1px solid var(--slate-200); border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(15,23,42,.06), 0 2px 8px rgba(15,23,42,.05) !important; transition: transform .2s, box-shadow .2s; }
-.card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(15,23,42,.12) !important; }
-.product-image { aspect-ratio: 4 / 3; object-fit: cover; background: var(--slate-100); }
-.card-body { padding: 1.1rem; }
-.badge { background: var(--orange-soft) !important; color: var(--orange-700) !important; border-radius: 999px; font-weight: 600; }
-.card-title { font-size: 1.05rem; font-weight: 700; }
-.card-text { color: var(--slate-500) !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.price { font-size: 1.1rem; }
-.rating { display: inline-flex; align-items: center; gap: .3rem; color: var(--slate-500) !important; }
-.rating svg { color: var(--orange-500); }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .7rem 1.2rem; border: 0; border-radius: 999px; background: var(--orange-500); color: var(--navy-900); font-weight: 700; transition: background .2s, transform .2s, box-shadow .2s; }
-.btn:hover { background: var(--orange-400); color: var(--navy-900); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(249,115,22,.35); }
-.btn:active { background: var(--orange-600); color: var(--navy-900); }
-.btn svg { transition: transform .2s; }
-.btn:hover svg { transform: translateX(4px); }
+/* Kit product card: photo on a light grey backdrop, name and price below,
+   no border and no shadow — the card radius is the smaller 16 px step. */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.product-card__media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-card-sm);
+  background: var(--color-surface-2);
+}
+
+.product-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.product-card:hover .product-card__img {
+  transform: scale(1.03);
+}
+
+.product-card__placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-caption);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.product-card__flag {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: #ffffff;
+  font-size: 11px;
+  letter-spacing: var(--tracking-button);
+  text-transform: uppercase;
+}
+
+.product-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-4);
+}
+
+.product-card__cat {
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-button);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.product-card__title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: var(--weight-medium);
+  line-height: 1.3;
+  color: var(--color-ink);
+}
+
+.product-card__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.product-card__price {
+  font-size: 16px;
+  font-weight: var(--weight-medium);
+}
+
+.product-card__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+}
+
+.product-card__rating svg {
+  color: var(--color-brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card__img {
+    transition: none;
+  }
+}
