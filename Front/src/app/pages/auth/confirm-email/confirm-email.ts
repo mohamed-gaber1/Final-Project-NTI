@@ -8,7 +8,7 @@ import { AuthService } from '../../../services/auth-service';
   selector: 'app-confirm-email',
   imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './confirm-email.html',
-  styleUrl: './confirm-email.css',
+  styleUrl: '../auth.css',
 })
 export class ConfirmEmail {
   private fb = inject(FormBuilder);

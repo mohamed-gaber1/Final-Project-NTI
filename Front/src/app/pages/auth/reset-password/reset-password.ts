@@ -7,7 +7,7 @@ import { AuthService } from '../../../services/auth-service';
   selector: 'app-reset-password',
   imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './reset-password.html',
-  styleUrl: './reset-password.css',
+  styleUrl: '../auth.css',
 })
 export class ResetPassword {
   private fb = inject(FormBuilder);
