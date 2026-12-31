@@ -80,6 +80,11 @@ const updateUser = async (req, res, next) => {
             delete req.body.role;
         }
 
+        // Email can't be changed after registration
+        if (req.body) {
+            delete req.body.email;
+        }
+
         if (req.file) {
             const result = await uploadBufferToCloudinary(
                 req.file.buffer,
