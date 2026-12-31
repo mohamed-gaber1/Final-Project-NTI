@@ -39,6 +39,10 @@ const verifyOTPValidation = yup.object({
         .required("OTP is required")
         .matches(/^\d{6}$/, "OTP must be exactly 6 digits")
 });
+const resendOTPValidation = yup.object({
+    email: yup.string().required().email().lowercase().trim()
+});
+
 const forgotPasswordValidation = yup.object({
     email: yup.string().required().email().lowercase().trim()
 });
@@ -53,6 +57,7 @@ module.exports = {
     registerValidation,
     loginValidation,
     verifyOTPValidation,
+    resendOTPValidation,
     forgotPasswordValidation,
     resetPasswordValidation
 };
