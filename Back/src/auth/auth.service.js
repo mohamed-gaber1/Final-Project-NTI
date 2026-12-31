@@ -87,6 +87,24 @@ class AuthService {
         return user;
     }
 
+    static async resendOTP(email) {
+        const user = await Users.findOne({ email });
+
+        if (!user) {
+            throw new AppError(404, "User not found");
+        }
+
+        if (user.isConfirmed) {
+            throw new AppError(400, "Email is already verified");
+        }
+
+        const otp = user.createEmailVerificationOTP();
+
+        await user.save();
+
+        return { user, otp };
+    }
+
     static async forgotPassword(email) {
         const user = await Users.findOne({ email });
 

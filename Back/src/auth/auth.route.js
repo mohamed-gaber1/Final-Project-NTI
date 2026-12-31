@@ -8,6 +8,7 @@ const {
     register,
     login,
     verifyOTP,
+    resendOTP,
     forgotPassword,
     resetPassword
 } = require("./auth.controller");
@@ -16,6 +17,7 @@ const {
     registerValidation,
     loginValidation,
     verifyOTPValidation,
+    resendOTPValidation,
     forgotPasswordValidation,
     resetPasswordValidation
 } = require("../../validations/auth.validation");
@@ -37,6 +39,12 @@ router.post(
     "/verify-otp",
     validate(verifyOTPValidation),
     verifyOTP
+);
+
+router.post(
+    "/resend-otp",
+    validate(resendOTPValidation),
+    resendOTP
 );
 
 router.post(

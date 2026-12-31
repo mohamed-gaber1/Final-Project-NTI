@@ -109,6 +109,24 @@ const verifyOTP = async (req, res, next) => {
     }
 };
 
+const resendOTP = async (req, res, next) => {
+    try {
+        const { email } = req.body;
+
+        const { user, otp } = await AuthService.resendOTP(email);
+
+        await sendOTPEmail(user.email, otp);
+
+        res.status(200).json({
+            status: "success",
+            message: "A new OTP has been sent to your email"
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
+
 const forgotPassword = async (req, res, next) => {
     try {
         const { email } = req.body;
@@ -152,6 +170,7 @@ module.exports = {
     register,
     login,
     verifyOTP,
+    resendOTP,
     forgotPassword,
     resetPassword
 };
