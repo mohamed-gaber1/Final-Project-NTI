@@ -52,9 +52,10 @@ const createProduct = async (req, res,next) => {
             throw new AppError(409,"product already exists")
         }
 
+        const files = req.files || [];
         const images = [];
 
-        for (const file of req.files) {
+        for (const file of files) {
             const result = await uploadBufferToCloudinary(
                 file.buffer,
                 "products"
@@ -81,6 +82,12 @@ const updateProduct = async (req, res, next) => {
     const files = req.files || [];
     const uploadedImages = [];
     try {
+        if (req.body.title) {
+            const isDuplicate = await ProductService.isTitleTaken(req.body.title, req.params.id);
+            if (isDuplicate) {
+                throw new AppError(409, "product already exists")
+            }
+        }
 
         for (const file of files) {
             const result = await uploadBufferToCloudinary(

@@ -4,6 +4,8 @@ const Products = require("./products.model");
 const slugify = require("slugify");
 const { cloudinary } = require("../../config/cloudinary");
 
+const escapeRegex = (text) => String(text).trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 class ProductService{
     static async getAllProducts(queryStr){ 
         const features=new ApiFeatures(Products.find(),queryStr).filter().sort().fields().search().pagination()
@@ -39,8 +41,14 @@ class ProductService{
         return product;
     }  
 
-    static async isTitleTaken(title) {
-        const product = await Products.findOne({ title });
+    static async isTitleTaken(title, excludeId = null) {
+        const filter = { title: { $regex: `^${escapeRegex(title)}$`, $options: "i" } };
+
+        if (excludeId) {
+            filter._id = { $ne: excludeId };
+        }
+
+        const product = await Products.findOne(filter);
         return Boolean(product);
     }
     
